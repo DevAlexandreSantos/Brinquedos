@@ -1,0 +1,1223 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Fábrica de Sorrisos | Loja de Brinquedos</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Fredoka (playful headers) & Inter (clean UI) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Canvas Confetti for festive celebration -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <script src="script.js"></script>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body class="antialiased selection:bg-brand-yellow selection:text-brand-navy">
+    <!-- Toast Notification Container -->
+    <div
+      id="toast-container"
+      class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"
+    ></div>
+
+    <!-- Top Utility Bar -->
+    <div class="bg-brand-navy text-white text-xs sm:text-sm py-2 px-4">
+      <div
+        class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2"
+      >
+        <div class="flex items-center gap-2">
+          <span
+            class="inline-block w-2 h-2 rounded-full bg-brand-emerald animate-pulse"
+          ></span>
+          <span class="font-medium text-slate-200">
+            Frete Grátis acima de R$ 199,00!
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sticky Main Header -->
+    <header
+      class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b-2 border-amber-100 shadow-sm"
+    >
+      <div
+        class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between gap-4"
+      >
+        <!-- Custom SVG Logo + Brand Title -->
+        <a href="#" class="flex items-center gap-3 group focus:outline-none">
+          <div
+            class="w-12 h-12 sm:w-14 sm:h-14 shrink-0 transition-transform duration-300 group-hover:scale-105"
+          >
+            <!-- Custom SVG Logo matching Fábrica de Sorrisos -->
+            <svg
+              viewBox="0 0 120 120"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              class="w-full h-full drop-shadow-sm"
+            >
+              <!-- Rocket -->
+              <g transform="translate(14, 12) rotate(-25)">
+                <path
+                  d="M12 2C12 2 20 10 20 22H4C4 10 12 2 12 2Z"
+                  fill="#EF4444"
+                  stroke="#1E293B"
+                  stroke-width="2.5"
+                  stroke-linejoin="round"
+                />
+                <rect
+                  x="6"
+                  y="14"
+                  width="12"
+                  height="10"
+                  rx="2"
+                  fill="#E2E8F0"
+                  stroke="#1E293B"
+                  stroke-width="2.5"
+                />
+                <circle cx="12" cy="18" r="2.5" fill="#2563EB" />
+                <path d="M8 24L12 31L16 24" fill="#F59E0B" />
+              </g>
+              <!-- Smiling Yellow Gear -->
+              <g transform="translate(18, 42)">
+                <circle
+                  cx="14"
+                  cy="14"
+                  r="10"
+                  fill="#FFD166"
+                  stroke="#1E293B"
+                  stroke-width="2.5"
+                />
+                <path
+                  d="M14 1V4M14 24V27M1 14H4M24 14H27M5 5L7 7M21 21L23 23M23 5L21 7M7 21L5 23"
+                  stroke="#1E293B"
+                  stroke-width="2.5"
+                  stroke-linecap="round"
+                />
+                <path
+                  d="M10 15C11 17 17 17 18 15"
+                  stroke="#1E293B"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                />
+                <circle cx="11" cy="12" r="1.2" fill="#1E293B" />
+                <circle cx="17" cy="12" r="1.2" fill="#1E293B" />
+              </g>
+              <!-- Coral Gear -->
+              <g transform="translate(42, 24)">
+                <circle
+                  cx="11"
+                  cy="11"
+                  r="7.5"
+                  fill="#EF4444"
+                  stroke="#1E293B"
+                  stroke-width="2.5"
+                />
+                <circle
+                  cx="11"
+                  cy="11"
+                  r="3"
+                  fill="#FFFDF7"
+                  stroke="#1E293B"
+                  stroke-width="2"
+                />
+                <path
+                  d="M11 1V3.5M11 18.5V21M1 11H3.5M18.5 11H21"
+                  stroke="#1E293B"
+                  stroke-width="2.5"
+                  stroke-linecap="round"
+                />
+              </g>
+              <!-- Green Smiling Gear -->
+              <g transform="translate(86, 48)">
+                <circle
+                  cx="13"
+                  cy="13"
+                  r="9.5"
+                  fill="#10B981"
+                  stroke="#1E293B"
+                  stroke-width="2.5"
+                />
+                <path
+                  d="M13 1V3.5M13 22.5V25M1 13H3.5M22.5 13H25"
+                  stroke="#1E293B"
+                  stroke-width="2.5"
+                  stroke-linecap="round"
+                />
+                <path
+                  d="M9.5 14C10.5 16 15.5 16 16.5 14"
+                  stroke="#1E293B"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                />
+              </g>
+              <!-- Chimney -->
+              <rect
+                x="68"
+                y="28"
+                width="12"
+                height="24"
+                rx="2"
+                fill="#FFD166"
+                stroke="#1E293B"
+                stroke-width="2.5"
+              />
+              <rect
+                x="66"
+                y="25"
+                width="16"
+                height="5"
+                rx="2"
+                fill="#EF4444"
+                stroke="#1E293B"
+                stroke-width="2.5"
+              />
+              <path
+                d="M74 20C74 15 79 13 78 8"
+                stroke="#2563EB"
+                stroke-width="2.5"
+                stroke-linecap="round"
+              />
+              <circle cx="83" cy="12" r="2" fill="#10B981" />
+              <circle cx="67" cy="11" r="2" fill="#EF4444" />
+              <!-- Sawtooth Roofs -->
+              <path
+                d="M36 56L48 44V56H36Z"
+                fill="#2563EB"
+                stroke="#1E293B"
+                stroke-width="2.5"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M48 56L60 44V56H48Z"
+                fill="#EF4444"
+                stroke="#1E293B"
+                stroke-width="2.5"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M60 56L72 44V56H60Z"
+                fill="#10B981"
+                stroke="#1E293B"
+                stroke-width="2.5"
+                stroke-linejoin="round"
+              />
+              <!-- Main Yellow Factory Body -->
+              <rect
+                x="36"
+                y="56"
+                width="44"
+                height="42"
+                rx="4"
+                fill="#FFD166"
+                stroke="#1E293B"
+                stroke-width="2.8"
+              />
+              <!-- Cute Smiling Face on Factory -->
+              <circle cx="49" cy="67" r="2.5" fill="#1E293B" />
+              <circle cx="67" cy="67" r="2.5" fill="#1E293B" />
+              <ellipse
+                cx="44"
+                cy="71"
+                rx="3"
+                ry="1.8"
+                fill="#EF4444"
+                opacity="0.6"
+              />
+              <ellipse
+                cx="72"
+                cy="71"
+                rx="3"
+                ry="1.8"
+                fill="#EF4444"
+                opacity="0.6"
+              />
+              <path
+                d="M53 71C55 75 61 75 63 71"
+                stroke="#1E293B"
+                stroke-width="2.5"
+                stroke-linecap="round"
+              />
+              <!-- Arch Door -->
+              <path
+                d="M51 98V86C51 82.134 54.134 79 58 79C61.866 79 65 82.134 65 86V98H51Z"
+                fill="#FFFDF7"
+                stroke="#1E293B"
+                stroke-width="2.5"
+              />
+              <!-- Side Building Blocks -->
+              <rect
+                x="18"
+                y="84"
+                width="18"
+                height="14"
+                rx="2"
+                fill="#2563EB"
+                stroke="#1E293B"
+                stroke-width="2.5"
+              />
+              <rect
+                x="22"
+                y="70"
+                width="14"
+                height="14"
+                rx="2"
+                fill="#EF4444"
+                stroke="#1E293B"
+                stroke-width="2.5"
+              />
+              <rect
+                x="80"
+                y="84"
+                width="18"
+                height="14"
+                rx="2"
+                fill="#10B981"
+                stroke="#1E293B"
+                stroke-width="2.5"
+              />
+              <rect
+                x="80"
+                y="72"
+                width="14"
+                height="12"
+                rx="2"
+                fill="#EF4444"
+                stroke="#1E293B"
+                stroke-width="2.5"
+              />
+              <!-- Base Line -->
+              <line
+                x1="12"
+                y1="98"
+                x2="108"
+                y2="98"
+                stroke="#1E293B"
+                stroke-width="3"
+                stroke-linecap="round"
+              />
+            </svg>
+          </div>
+          <div>
+            <div
+              class="font-display font-bold text-lg sm:text-2xl leading-none tracking-tight text-brand-navy"
+            >
+              FÁBRICA DE
+            </div>
+            <div
+              class="font-display font-bold text-xl sm:text-2xl leading-none tracking-wide flex"
+            >
+              <span class="text-brand-coral">S</span>
+              <span class="text-brand-blue">O</span>
+              <span class="text-brand-amber">R</span>
+              <span class="text-brand-emerald">R</span>
+              <span class="text-brand-coral">I</span>
+              <span class="text-brand-blue">S</span>
+              <span class="text-brand-amber">O</span>
+              <span class="text-brand-emerald">S</span>
+            </div>
+          </div>
+        </a>
+
+        <!-- Navigation Links (Desktop) -->
+        <nav
+          class="hidden md:flex items-center gap-6 font-semibold text-sm text-slate-600"
+        >
+          <a href="#catalogo" class="hover:text-brand-blue transition"
+            >Catálogo</a
+          >
+          <a href="#diferenciais" class="hover:text-brand-emerald transition"
+            >Diferenciais</a
+          >
+          <a href="#sobre" class="hover:text-brand-coral transition"
+            >Sobre Nós</a
+          >
+        </nav>
+
+        <!-- Cart Trigger Button -->
+        <div class="flex items-center gap-3">
+          <button
+            onclick="toggleCart(true)"
+            class="relative inline-flex items-center gap-2.5 bg-brand-yellow hover:bg-amber-400 text-brand-navy font-display font-bold px-4 py-2.5 rounded-2xl border-2 border-brand-navy shadow-btn active:translate-y-0.5 transition cursor-pointer"
+          >
+            <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+            <span class="hidden sm:inline">Meu Carrinho</span>
+            <span
+              id="cart-badge"
+              class="bg-brand-coral text-white text-xs font-sans font-bold px-2 py-0.5 rounded-full border border-brand-navy"
+            >
+              0
+            </span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Hero Banner -->
+    <section
+      class="relative bg-playful-dots border-b-2 border-amber-100 overflow-hidden"
+    >
+      <div
+        class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20"
+      >
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          <!-- Left Copy -->
+          <div class="lg:col-span-7 text-center lg:text-left space-y-6">
+            <div
+              class="inline-flex items-center gap-2 bg-white border-2 border-brand-navy px-4 py-1.5 rounded-full shadow-sm"
+            >
+              <span class="text-lg">✨</span>
+              <span
+                class="font-display font-semibold text-xs sm:text-sm text-brand-navy uppercase tracking-wider"
+              >
+                Loja Oficial de Brinquedos Criativos
+              </span>
+            </div>
+            <h1
+              class="font-display font-bold text-4xl sm:text-5xl lg:text-6xl text-brand-navy leading-tight"
+            >
+              Transformando ideias em
+              <span
+                class="text-brand-blue underline decoration-brand-yellow decoration-wavy decoration-4 underline-offset-4"
+                >brinquedos incríveis</span
+              >!
+            </h1>
+            <p
+              class="text-base sm:text-lg text-slate-600 max-w-2xl mx-auto lg:mx-0 leading-relaxed"
+            >
+              Descubra um universo colorido de blocos de montar, jogos
+              educativos, aventuras espaciais e pelúcias fofinhas escolhidas com
+              carinho para despertar a imaginação de cada criança.
+            </p>
+            <div
+              class="flex flex-wrap items-center justify-center lg:justify-start gap-4 pt-2"
+            >
+              <a
+                href="#catalogo"
+                class="inline-flex items-center gap-2 bg-brand-blue hover:bg-blue-700 text-white font-display font-bold text-lg px-7 py-3.5 rounded-2xl border-2 border-brand-navy shadow-btn active:translate-y-0.5 transition"
+              >
+                <span>Explorar Brinquedos</span>
+                <i data-lucide="arrow-down-right" class="w-5 h-5"></i>
+              </a>
+              <div
+                class="inline-flex items-center gap-2 bg-emerald-50 border-2 border-brand-emerald text-emerald-800 px-4 py-3 rounded-2xl text-sm font-semibold"
+              >
+                <i data-lucide="gift" class="w-5 h-5 text-brand-emerald"></i>
+                <span
+                  >Use o cupom
+                  <strong
+                    class="font-mono bg-white px-1.5 py-0.5 rounded border border-emerald-200"
+                    >SORRISO10</strong
+                  >
+                  (10% OFF)</span
+                >
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Playful Showcase Card -->
+          <div class="lg:col-span-5">
+            <div
+              class="relative bg-white border-4 border-brand-navy rounded-3xl p-6 sm:p-8 shadow-playful"
+            >
+              <!-- Decorative Floating Badges -->
+              <div
+                class="absolute -top-5 -right-3 bg-brand-coral text-white font-display font-bold text-sm px-4 py-1.5 rounded-full border-2 border-brand-navy rotate-6 shadow-sm"
+              >
+                Selo INMETRO 🛡️
+              </div>
+              <div class="grid grid-cols-2 gap-4">
+                <div
+                  class="bg-amber-50 border-2 border-amber-200 rounded-2xl p-4 text-center animate-float"
+                >
+                  <div class="text-4xl sm:text-5xl mb-2">🧱</div>
+                  <div class="font-display font-bold text-brand-navy text-sm">
+                    Blocos & Construção
+                  </div>
+                  <div class="text-xs text-slate-500 mt-0.5">
+                    Criatividade sem limites
+                  </div>
+                </div>
+                <div
+                  class="bg-blue-50 border-2 border-blue-200 rounded-2xl p-4 text-center animate-float"
+                  style="animation-delay: 0.8s"
+                >
+                  <div class="text-4xl sm:text-5xl mb-2">🚀</div>
+                  <div class="font-display font-bold text-brand-navy text-sm">
+                    Aventura & Espaço
+                  </div>
+                  <div class="text-xs text-slate-500 mt-0.5">
+                    Missões intergalácticas
+                  </div>
+                </div>
+                <div
+                  class="bg-emerald-50 border-2 border-emerald-200 rounded-2xl p-4 text-center animate-float"
+                  style="animation-delay: 1.4s"
+                >
+                  <div class="text-4xl sm:text-5xl mb-2">🧩</div>
+                  <div class="font-display font-bold text-brand-navy text-sm">
+                    Jogos Educativos
+                  </div>
+                  <div class="text-xs text-slate-500 mt-0.5">
+                    Aprender brincando
+                  </div>
+                </div>
+                <div
+                  class="bg-rose-50 border-2 border-rose-200 rounded-2xl p-4 text-center animate-float"
+                  style="animation-delay: 2s"
+                >
+                  <div class="text-4xl sm:text-5xl mb-2">🧸</div>
+                  <div class="font-display font-bold text-brand-navy text-sm">
+                    Clássicos & Pelúcias
+                  </div>
+                  <div class="text-xs text-slate-500 mt-0.5">
+                    Abraços quentinhos
+                  </div>
+                </div>
+              </div>
+              <div
+                class="mt-5 pt-4 border-t-2 border-dashed border-slate-200 flex items-center justify-between text-xs sm:text-sm font-semibold text-slate-600"
+              >
+                <span class="flex items-center gap-1.5">
+                  <i data-lucide="truck" class="w-4 h-4 text-brand-blue"></i>
+                  Frete grátis +R$ 199
+                </span>
+                <span class="flex items-center gap-1.5">
+                  <i
+                    data-lucide="sparkles"
+                    class="w-4 h-4 text-brand-amber"
+                  ></i>
+                  Embrulho grátis
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Catalog & Filters Section -->
+    <main id="catalogo" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <!-- Section Header -->
+      <div
+        class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8"
+      >
+        <div>
+          <span
+            class="text-brand-coral font-display font-bold uppercase tracking-wider text-sm"
+            >Vitrine Mágica</span
+          >
+          <h2
+            class="font-display font-bold text-3xl sm:text-4xl text-brand-navy mt-1"
+          >
+            Nossos Brinquedos
+          </h2>
+        </div>
+        <div class="flex flex-wrap items-center gap-3">
+          <span
+            id="product-count-badge"
+            class="bg-amber-100 text-brand-navy font-semibold text-sm px-3.5 py-1.5 rounded-xl border border-amber-300"
+          >
+            Mostrando 12 brinquedos
+          </span>
+        </div>
+      </div>
+
+      <!-- Search, Age & Sort Controls -->
+      <div
+        class="bg-white border-2 border-brand-navy rounded-3xl p-4 sm:p-5 shadow-playful mb-6"
+      >
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-4">
+          <!-- Search Input -->
+          <div class="md:col-span-5 relative">
+            <i
+              data-lucide="search"
+              class="w-5 h-5 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"
+            ></i>
+            <input
+              type="text"
+              id="search-input"
+              placeholder="Buscar por nome ou descrição..."
+              class="w-full pl-11 pr-4 py-2.5 bg-brand-cream border-2 border-slate-200 focus:border-brand-blue rounded-2xl text-sm font-medium focus:outline-none transition"
+            />
+          </div>
+
+          <!-- Age Filter -->
+          <div class="md:col-span-4">
+            <div class="relative">
+              <i
+                data-lucide="baby"
+                class="w-5 h-5 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"
+              ></i>
+              <select
+                id="age-filter"
+                class="w-full pl-11 pr-8 py-2.5 bg-brand-cream border-2 border-slate-200 focus:border-brand-blue rounded-2xl text-sm font-medium focus:outline-none appearance-none cursor-pointer"
+              >
+                <option value="all">Todas as Faixas Etárias</option>
+                <option value="1+">
+                  Bebês & Primeira Infância (1+ e 2+ anos)
+                </option>
+                <option value="3+">Pequenos Exploradores (3+ e 4+ anos)</option>
+                <option value="5+">Crianças Criativas (5+ e 6+ anos)</option>
+                <option value="7+">Grandes Inventores (7+ e 8+ anos)</option>
+              </select>
+              <i
+                data-lucide="chevron-down"
+                class="w-4 h-4 text-slate-500 absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
+              ></i>
+            </div>
+          </div>
+
+          <!-- Sort Filter -->
+          <div class="md:col-span-3">
+            <div class="relative">
+              <i
+                data-lucide="arrow-up-down"
+                class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"
+              ></i>
+              <select
+                id="sort-filter"
+                class="w-full pl-10 pr-8 py-2.5 bg-brand-cream border-2 border-slate-200 focus:border-brand-blue rounded-2xl text-sm font-medium focus:outline-none appearance-none cursor-pointer"
+              >
+                <option value="featured">Destaques da Fábrica</option>
+                <option value="price-asc">Menor Preço</option>
+                <option value="price-desc">Maior Preço</option>
+                <option value="name-asc">Ordem Alfabética (A-Z)</option>
+              </select>
+              <i
+                data-lucide="chevron-down"
+                class="w-4 h-4 text-slate-500 absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
+              ></i>
+            </div>
+          </div>
+        </div>
+
+        <!-- Category Pills -->
+        <div
+          id="category-pills"
+          class="flex items-center gap-2 overflow-x-auto pt-4 mt-4 border-t border-slate-100 pb-1"
+        >
+          <!-- Populated dynamically by JS -->
+        </div>
+      </div>
+
+      <!-- Product Grid -->
+      <div
+        id="product-grid"
+        class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"
+      >
+        <!-- Product Cards rendered here -->
+      </div>
+
+      <!-- Empty State (Hidden by default) -->
+      <div
+        id="empty-state"
+        class="hidden text-center py-16 bg-white border-2 border-dashed border-slate-300 rounded-3xl"
+      >
+        <div class="text-6xl mb-4">🔍</div>
+        <h3 class="font-display font-bold text-2xl text-brand-navy">
+          Nenhum brinquedo encontrado
+        </h3>
+        <p class="text-slate-500 mt-1 max-w-md mx-auto">
+          Não encontramos nenhum item com esses filtros. Que tal limpar a busca
+          para ver toda a nossa fábrica?
+        </p>
+        <button
+          onclick="resetFilters()"
+          class="mt-5 inline-flex items-center gap-2 bg-brand-yellow hover:bg-amber-400 text-brand-navy font-display font-bold px-6 py-2.5 rounded-2xl border-2 border-brand-navy shadow-btn cursor-pointer"
+        >
+          Limpar Filtros
+        </button>
+      </div>
+    </main>
+
+    <!-- Value Propositions / Differentials -->
+    <section
+      id="diferenciais"
+      class="bg-white border-y-2 border-amber-100 py-12"
+    >
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div
+            class="bg-blue-50/70 border-2 border-brand-navy rounded-3xl p-6 flex items-start gap-4 shadow-playful"
+          >
+            <div
+              class="w-12 h-12 rounded-2xl bg-brand-blue text-white flex items-center justify-center shrink-0 border-2 border-brand-navy"
+            >
+              <i data-lucide="shield-check" class="w-6 h-6"></i>
+            </div>
+            <div>
+              <h3 class="font-display font-bold text-lg text-brand-navy">
+                Brinquedos Seguros (INMETRO)
+              </h3>
+              <p class="text-sm text-slate-600 mt-1">
+                Todos os nossos brinquedos são certificados, atóxicos e testados
+                para garantir a segurança total dos pequenos.
+              </p>
+            </div>
+          </div>
+
+          <div
+            class="bg-amber-50/70 border-2 border-brand-navy rounded-3xl p-6 flex items-start gap-4 shadow-playful"
+          >
+            <div
+              class="w-12 h-12 rounded-2xl bg-brand-yellow text-brand-navy flex items-center justify-center shrink-0 border-2 border-brand-navy"
+            >
+              <i data-lucide="rocket" class="w-6 h-6"></i>
+            </div>
+            <div>
+              <h3 class="font-display font-bold text-lg text-brand-navy">
+                Entrega Rápida & Rastreável
+              </h3>
+              <p class="text-sm text-slate-600 mt-1">
+                Despachamos seu pedido em até 24h úteis e oferecemos frete
+                grátis para compras acima de R$ 199,00.
+              </p>
+            </div>
+          </div>
+
+          <div
+            class="bg-emerald-50/70 border-2 border-brand-navy rounded-3xl p-6 flex items-start gap-4 shadow-playful"
+          >
+            <div
+              class="w-12 h-12 rounded-2xl bg-brand-emerald text-white flex items-center justify-center shrink-0 border-2 border-brand-navy"
+            >
+              <i data-lucide="gift" class="w-6 h-6"></i>
+            </div>
+            <div>
+              <h3 class="font-display font-bold text-lg text-brand-navy">
+                Embrulho para Presente Grátis
+              </h3>
+              <p class="text-sm text-slate-600 mt-1">
+                Vai presentear alguém especial? Enviamos papel colorido e cartão
+                personalizado sem custo adicional!
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Institutional About Us Section -->
+    <section id="sobre" class="py-16 bg-playful-dots">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div
+          class="bg-white border-4 border-brand-navy rounded-3xl p-8 sm:p-12 shadow-playful relative overflow-hidden"
+        >
+          <div
+            class="absolute -right-8 -bottom-8 text-9xl opacity-10 select-none pointer-events-none"
+          >
+            🧸
+          </div>
+          <div class="max-w-3xl">
+            <span
+              class="inline-block bg-brand-yellow text-brand-navy font-display font-bold text-xs uppercase tracking-wider px-3 py-1 rounded-full border border-brand-navy mb-3"
+            >
+              Nossa História
+            </span>
+            <h2
+              class="font-display font-bold text-3xl sm:text-4xl text-brand-navy mb-4"
+            >
+              Onde a imaginação ganha vida!
+            </h2>
+            <div
+              class="space-y-4 text-slate-600 text-base sm:text-lg leading-relaxed"
+            >
+              <p>
+                Na <strong class="text-brand-navy">Fábrica de Sorrisos</strong>,
+                acreditamos que brincar é a forma mais bonita de descobrir o
+                mundo. Nascemos com uma missão simples, mas cheia de magia:
+                <span class="text-brand-blue font-semibold"
+                  >transformar ideias em brinquedos incríveis</span
+                >
+                e cada momento da infância em uma lembrança inesquecível.
+              </p>
+              <p>
+                Mais do que uma loja de brinquedos, somos um espaço de
+                criatividade, aprendizado e diversão. Cada peça da nossa vitrine
+                — dos blocos de montar aos jogos educativos e clássicos — é
+                escolhida com muito carinho para estimular a curiosidade dos
+                pequenos e aproximar toda a família. Aqui, cada brinquedo é uma
+                nova história esperando para começar!
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer
+      class="bg-brand-navy text-slate-300 pt-12 pb-8 border-t-4 border-brand-yellow"
+    >
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div
+          class="grid grid-cols-1 md:grid-cols-4 gap-8 pb-8 border-b border-slate-700"
+        >
+          <div class="md:col-span-2 space-y-3">
+            <div class="font-display font-bold text-2xl text-white">
+              Fábrica de Sorrisos 🎪
+            </div>
+            <p class="text-sm text-slate-400 max-w-md">
+              Transformando ideias em brinquedos incríveis. Atendimento
+              carinhoso, curadoria educativa e diversão garantida para todas as
+              idades.
+            </p>
+            <div class="flex items-center gap-3 pt-2">
+              <span
+                class="bg-slate-800 px-3 py-1 rounded-lg text-xs font-mono text-brand-yellow"
+                >Cupom: SORRISO10</span
+              >
+              <span
+                class="bg-slate-800 px-3 py-1 rounded-lg text-xs text-brand-emerald"
+                >Pix 5% OFF</span
+              >
+            </div>
+          </div>
+
+          <div>
+            <h4 class="font-display font-bold text-white mb-3">Navegação</h4>
+            <ul class="space-y-2 text-sm">
+              <li>
+                <a href="#catalogo" class="hover:text-brand-yellow transition"
+                  >Vitrine de Brinquedos</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#diferenciais"
+                  class="hover:text-brand-yellow transition"
+                  >Nossos Diferenciais</a
+                >
+              </li>
+              <li>
+                <a href="#sobre" class="hover:text-brand-yellow transition"
+                  >Sobre a Fábrica</a
+                >
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <h4 class="font-display font-bold text-white mb-3">Atendimento</h4>
+            <ul class="space-y-2 text-sm text-slate-400">
+              <li class="flex items-center gap-2">
+                <i data-lucide="phone" class="w-4 h-4 text-brand-emerald"></i>
+                <span>(11) 99520-1429 (WhatsApp)</span>
+              </li>
+              <li class="flex items-center gap-2">
+                <i data-lucide="mail" class="w-4 h-4 text-brand-yellow"></i>
+                <span>ola@fabricadesorrisos.com.br</span>
+              </li>
+              <li class="flex items-center gap-2">
+                <i data-lucide="clock" class="w-4 h-4 text-brand-coral"></i>
+                <span>Seg a Sáb: 09h às 19h</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+        <div
+          class="pt-6 text-center text-xs text-slate-500 flex flex-col sm:flex-row items-center justify-between gap-2"
+        >
+          <span
+            >© 2026 Fábrica de Sorrisos Brinquedos Ltda. Todos os direitos
+            reservados.</span
+          >
+          <span>Feito com 💛 para encantar crianças e famílias.</span>
+        </div>
+      </div>
+    </footer>
+
+    <!-- ===================================================================== -->
+    <!-- SLIDE-OVER CART DRAWER -->
+    <!-- ===================================================================== -->
+    <div
+      id="cart-backdrop"
+      onclick="toggleCart(false)"
+      class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-40 hidden transition-opacity"
+    ></div>
+    <aside
+      id="cart-drawer"
+      class="fixed top-0 right-0 h-full w-full max-w-md bg-brand-cream border-l-4 border-brand-navy z-50 transform translate-x-full transition-transform duration-300 flex flex-col shadow-2xl"
+    >
+      <!-- Drawer Header -->
+      <div
+        class="p-5 bg-white border-b-2 border-slate-200 flex items-center justify-between"
+      >
+        <div class="flex items-center gap-2.5">
+          <div
+            class="w-10 h-10 rounded-xl bg-brand-yellow border-2 border-brand-navy flex items-center justify-center"
+          >
+            <i data-lucide="shopping-bag" class="w-5 h-5 text-brand-navy"></i>
+          </div>
+          <div>
+            <h3 class="font-display font-bold text-xl text-brand-navy">
+              Meu Carrinho
+            </h3>
+            <p id="cart-subtitle" class="text-xs text-slate-500">
+              0 itens selecionados
+            </p>
+          </div>
+        </div>
+        <button
+          onclick="toggleCart(false)"
+          class="p-2 rounded-xl hover:bg-slate-100 text-slate-500 hover:text-brand-navy transition cursor-pointer"
+        >
+          <i data-lucide="x" class="w-6 h-6"></i>
+        </button>
+      </div>
+
+      <!-- Free Shipping Progress Bar -->
+      <div class="px-5 py-3 bg-blue-50 border-b border-blue-100">
+        <div
+          id="shipping-progress-text"
+          class="text-xs font-semibold text-brand-blue mb-1.5 flex items-center justify-between"
+        >
+          <span>Faltam R$ 199,00 para Frete Grátis!</span>
+          <span>0%</span>
+        </div>
+        <div class="w-full h-2.5 bg-blue-200 rounded-full overflow-hidden">
+          <div
+            id="shipping-progress-bar"
+            class="h-full bg-brand-emerald transition-all duration-300 rounded-full"
+            style="width: 0%"
+          ></div>
+        </div>
+      </div>
+
+      <!-- Cart Items Scroll Area -->
+      <div
+        id="cart-items-container"
+        class="flex-1 overflow-y-auto p-5 space-y-3"
+      >
+        <!-- Cart items injected here -->
+      </div>
+
+      <!-- Cart Footer (Coupon & Totals) -->
+      <div
+        id="cart-footer"
+        class="p-5 bg-white border-t-2 border-slate-200 space-y-4"
+      >
+        <!-- Coupon Input -->
+        <div>
+          <label
+            class="text-xs font-bold text-slate-600 uppercase tracking-wider block mb-1"
+            >Cupom de Desconto</label
+          >
+          <div class="flex gap-2">
+            <input
+              type="text"
+              id="coupon-input"
+              placeholder="Ex: SORRISO10"
+              class="flex-1 px-3 py-2 bg-brand-cream border-2 border-slate-200 focus:border-brand-blue rounded-xl text-sm font-mono uppercase focus:outline-none"
+            />
+            <button
+              onclick="applyCoupon()"
+              class="bg-brand-navy hover:bg-slate-800 text-white font-semibold text-sm px-4 py-2 rounded-xl transition cursor-pointer"
+            >
+              Aplicar
+            </button>
+          </div>
+          <p id="coupon-feedback" class="text-xs mt-1 hidden"></p>
+        </div>
+
+        <!-- Totals Breakdown -->
+        <div class="space-y-1.5 text-sm border-t border-slate-100 pt-3">
+          <div class="flex justify-between text-slate-600">
+            <span>Subtotal</span>
+            <span id="cart-subtotal" class="font-semibold">R$ 0,00</span>
+          </div>
+          <div
+            id="cart-discount-row"
+            class="flex justify-between text-brand-emerald font-semibold hidden"
+          >
+            <span>Desconto (SORRISO10)</span>
+            <span id="cart-discount">- R$ 0,00</span>
+          </div>
+          <div class="flex justify-between text-slate-600">
+            <span>Frete estimado</span>
+            <span id="cart-shipping" class="font-semibold">R$ 19,90</span>
+          </div>
+          <div
+            class="flex justify-between text-lg font-display font-bold text-brand-navy pt-2 border-t border-slate-200"
+          >
+            <span>Total</span>
+            <span id="cart-total">R$ 0,00</span>
+          </div>
+        </div>
+
+        <!-- Checkout CTA -->
+        <button
+          onclick="openCheckoutModal()"
+          class="w-full bg-brand-emerald hover:bg-emerald-600 text-white font-display font-bold text-lg py-3.5 rounded-2xl border-2 border-brand-navy shadow-btn active:translate-y-0.5 transition flex items-center justify-center gap-2 cursor-pointer"
+        >
+          <span>Finalizar Compra</span>
+          <i data-lucide="arrow-right" class="w-5 h-5"></i>
+        </button>
+      </div>
+    </aside>
+
+    <!-- ===================================================================== -->
+    <!-- CHECKOUT MODAL -->
+    <!-- ===================================================================== -->
+    <div
+      id="checkout-modal"
+      class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 hidden flex items-center justify-center p-4"
+    >
+      <div
+        class="bg-white border-4 border-brand-navy rounded-3xl max-w-2xl w-full max-h-[92vh] overflow-y-auto shadow-2xl"
+      >
+        <!-- Modal Header -->
+        <div
+          class="p-6 border-b-2 border-slate-100 flex items-center justify-between bg-brand-yellow/30"
+        >
+          <div class="flex items-center gap-3">
+            <span class="text-3xl">🎁</span>
+            <div>
+              <h3 class="font-display font-bold text-2xl text-brand-navy">
+                Finalizar Pedido
+              </h3>
+              <p class="text-xs text-slate-600">
+                Quase lá! Preencha os dados para envio dos brinquedos
+              </p>
+            </div>
+          </div>
+          <button
+            onclick="closeCheckoutModal()"
+            class="p-2 rounded-xl hover:bg-white text-slate-500 hover:text-brand-navy cursor-pointer"
+          >
+            <i data-lucide="x" class="w-6 h-6"></i>
+          </button>
+        </div>
+
+        <!-- Checkout Form View -->
+        <div id="checkout-form-view" class="p-6 space-y-5">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label
+                class="block text-xs font-bold text-slate-700 uppercase mb-1"
+                >Nome Completo *</label
+              >
+              <input
+                type="text"
+                id="cust-name"
+                required
+                placeholder="Ex: Ana Paula Silva"
+                class="w-full px-3.5 py-2.5 bg-brand-cream border-2 border-slate-200 focus:border-brand-blue rounded-xl text-sm focus:outline-none"
+              />
+            </div>
+            <div>
+              <label
+                class="block text-xs font-bold text-slate-700 uppercase mb-1"
+                >WhatsApp / Telefone *</label
+              >
+              <input
+                type="tel"
+                id="cust-phone"
+                required
+                placeholder="(11) 99520-1429"
+                class="w-full px-3.5 py-2.5 bg-brand-cream border-2 border-slate-200 focus:border-brand-blue rounded-xl text-sm focus:outline-none"
+              />
+            </div>
+            <div class="sm:col-span-2">
+              <label
+                class="block text-xs font-bold text-slate-700 uppercase mb-1"
+                >Endereço Completo para Entrega *</label
+              >
+              <input
+                type="text"
+                id="cust-address"
+                required
+                placeholder="Rua das Flores, 123 - Bairro Alegre - Cidade/UF"
+                class="w-full px-3.5 py-2.5 bg-brand-cream border-2 border-slate-200 focus:border-brand-blue rounded-xl text-sm focus:outline-none"
+              />
+            </div>
+            <div class="sm:col-span-2">
+              <label
+                class="flex items-center gap-2 cursor-pointer bg-amber-50 border border-amber-200 p-3 rounded-xl"
+              >
+                <input
+                  type="checkbox"
+                  id="cust-gift"
+                  checked
+                  class="w-4 h-4 accent-brand-coral rounded"
+                />
+                <span class="text-sm font-semibold text-brand-navy"
+                  >🎀 Adicionar embrulho para presente grátis + cartão</span
+                >
+              </label>
+            </div>
+          </div>
+
+          <!-- Payment Method Selection -->
+          <div>
+            <label class="block text-xs font-bold text-slate-700 uppercase mb-2"
+              >Forma de Pagamento</label
+            >
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <label class="cursor-pointer">
+                <input
+                  type="radio"
+                  name="payment-method"
+                  value="Pix"
+                  checked
+                  onchange="updateCheckoutSummary()"
+                  class="peer sr-only"
+                />
+                <div
+                  class="p-3.5 rounded-2xl border-2 border-slate-200 peer-checked:border-brand-emerald peer-checked:bg-emerald-50 transition text-center"
+                >
+                  <div class="font-display font-bold text-brand-navy">
+                    Pix Instantâneo
+                  </div>
+                  <div class="text-xs font-bold text-brand-emerald mt-0.5">
+                    5% de desconto extra!
+                  </div>
+                </div>
+              </label>
+              <label class="cursor-pointer">
+                <input
+                  type="radio"
+                  name="payment-method"
+                  value="Cartão de Crédito"
+                  onchange="updateCheckoutSummary()"
+                  class="peer sr-only"
+                />
+                <div
+                  class="p-3.5 rounded-2xl border-2 border-slate-200 peer-checked:border-brand-blue peer-checked:bg-blue-50 transition text-center"
+                >
+                  <div class="font-display font-bold text-brand-navy">
+                    Cartão de Crédito
+                  </div>
+                  <div class="text-xs text-slate-500 mt-0.5">
+                    Até 6x sem juros
+                  </div>
+                </div>
+              </label>
+              <label class="cursor-pointer">
+                <input
+                  type="radio"
+                  name="payment-method"
+                  value="Boleto Bancário"
+                  onchange="updateCheckoutSummary()"
+                  class="peer sr-only"
+                />
+                <div
+                  class="p-3.5 rounded-2xl border-2 border-slate-200 peer-checked:border-brand-amber peer-checked:bg-amber-50 transition text-center"
+                >
+                  <div class="font-display font-bold text-brand-navy">
+                    Boleto Bancário
+                  </div>
+                  <div class="text-xs text-slate-500 mt-0.5">
+                    Aprovação em 1 dia
+                  </div>
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <!-- Order Summary Box -->
+          <div
+            class="bg-slate-50 border-2 border-slate-200 rounded-2xl p-4 space-y-2"
+          >
+            <div class="flex justify-between text-sm text-slate-600">
+              <span>Itens no pedido:</span>
+              <span id="checkout-items-count" class="font-semibold"
+                >0 itens</span
+              >
+            </div>
+            <div
+              id="checkout-pix-row"
+              class="flex justify-between text-sm text-brand-emerald font-semibold"
+            >
+              <span>Desconto Pix (5%):</span>
+              <span id="checkout-pix-discount">- R$ 0,00</span>
+            </div>
+            <div
+              class="flex justify-between text-xl font-display font-bold text-brand-navy pt-2 border-t border-slate-200"
+            >
+              <span>Total a Pagar:</span>
+              <span id="checkout-final-total">R$ 0,00</span>
+            </div>
+          </div>
+
+          <!-- Dual Action Buttons: Confirm on Site OR Send via WhatsApp -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+            <button
+              onclick="finishOrderWhatsApp()"
+              class="w-full bg-[#25D366] hover:bg-[#20bd5a] text-white font-display font-bold py-3.5 px-4 rounded-2xl border-2 border-brand-navy shadow-btn active:translate-y-0.5 transition flex items-center justify-center gap-2 cursor-pointer"
+            >
+              <i data-lucide="message-circle" class="w-5 h-5"></i>
+              <span>Pedir via WhatsApp</span>
+            </button>
+            <button
+              onclick="finishOrderOnSite()"
+              class="w-full bg-brand-blue hover:bg-blue-700 text-white font-display font-bold py-3.5 px-4 rounded-2xl border-2 border-brand-navy shadow-btn active:translate-y-0.5 transition flex items-center justify-center gap-2 cursor-pointer"
+            >
+              <i data-lucide="check-circle-2" class="w-5 h-5"></i>
+              <span>Confirmar no Site</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Festive Order Confirmation View (Hidden until confirmed) -->
+        <div
+          id="checkout-success-view"
+          class="hidden p-8 text-center space-y-5"
+        >
+          <div
+            class="w-20 h-20 mx-auto bg-brand-emerald text-white rounded-full border-4 border-brand-navy flex items-center justify-center text-4xl shadow-playful"
+          >
+            🎉
+          </div>
+          <div class="space-y-2">
+            <span
+              class="inline-block bg-amber-100 text-brand-navy font-mono font-bold text-xs px-3 py-1 rounded-full"
+            >
+              Pedido #<span id="order-number-display">FS-2026</span>
+            </span>
+            <h4 class="font-display font-bold text-3xl text-brand-navy">
+              Sorrisos a caminho!
+            </h4>
+            <p class="text-slate-600 max-w-md mx-auto text-sm sm:text-base">
+              Obrigado pela sua compra na <strong>Fábrica de Sorrisos</strong>!
+              Já estamos preparando seus brinquedos com todo carinho e magia.
+            </p>
+          </div>
+          <div
+            class="bg-brand-cream border-2 border-brand-navy rounded-2xl p-4 max-w-md mx-auto text-left text-sm space-y-1"
+          >
+            <div>
+              <strong>Cliente:</strong> <span id="success-cust-name"></span>
+            </div>
+            <div>
+              <strong>Entrega:</strong> <span id="success-cust-address"></span>
+            </div>
+            <div>
+              <strong>Pagamento:</strong> <span id="success-payment"></span>
+            </div>
+            <div>
+              <strong>Total Pago:</strong>
+              <span
+                id="success-total"
+                class="text-brand-emerald font-bold"
+              ></span>
+            </div>
+          </div>
+          <button
+            onclick="closeAndResetAfterOrder()"
+            class="bg-brand-yellow hover:bg-amber-400 text-brand-navy font-display font-bold px-8 py-3 rounded-2xl border-2 border-brand-navy shadow-btn cursor-pointer"
+          >
+            Continuar Explorando a Loja
+          </button>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
