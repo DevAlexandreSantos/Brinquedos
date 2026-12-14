@@ -29,128 +29,41 @@ tailwind.config = {
 // APLICACAO
 // ---------------------------------------------------------------------
 // ---------------------------------------------------------------------
-// 1. DEFAULT CATALOG DATA (12 Toys matching user specification)
+// 1. DEFAULT CATALOG DATA
 // ---------------------------------------------------------------------
 const DEFAULT_PRODUCTS = [
     {
         id: 1,
-        nome: "Blocos de Montar Criativos",
+        nome: "Blocos de Montar",
         categoria: "Blocos & Construção",
         faixa_etaria: "3+ anos",
-        preco: 89.90,
-        estoque: 18,
-        descricao: "Balde com 120 peças coloridas de encaixe fácil para construir castelos, carros e robôs.",
-        icone: "🧱"
+        preco: 64.00,
+        estoque: 10,
+        descricao: "Blocos de montar para criar, imaginar e aprender brincando.",
+        icone: "🧱",
+        imagem: "img/blocos.jpg"
     },
     {
         id: 2,
-        nome: "Foguete Espacial Explorer",
-        categoria: "Aventura & Espaço",
-        faixa_etaria: "4+ anos",
-        preco: 134.90,
-        estoque: 9,
-        descricao: "Nave espacial com luzes, sons de contagem regressiva e 2 mini astronautas articulados.",
-        icone: "🚀"
-    },
-    {
-        id: 3,
-        nome: "Pião Musical Colorido",
-        categoria: "Clássicos & Pelúcias",
-        faixa_etaria: "1+ anos",
-        preco: 49.90,
-        estoque: 25,
-        descricao: "Clássico pião giratório com melodias alegres e luzes suaves que encantam os bebês.",
-        icone: "🪀"
-    },
-    {
-        id: 4,
-        nome: "Kit Pequeno Cientista",
-        categoria: "Educativos",
-        faixa_etaria: "7+ anos",
-        preco: 119.90,
-        estoque: 12,
-        descricao: "Laboratório infantil com tubos de ensaio, lupa, pipetas e 15 experimentos seguros e divertidos.",
-        icone: "🔬"
-    },
-    {
-        id: 5,
-        nome: "Quebra-Cabeça Mapa do Brasil",
-        categoria: "Educativos",
-        faixa_etaria: "5+ anos",
-        preco: 64.90,
-        estoque: 20,
-        descricao: "60 peças em madeira reflorestada ilustradas com animais, culturas e capitais de cada estado.",
-        icone: "🧩"
-    },
-    {
-        id: 6,
-        nome: "Pelúcia Urso Astronauta",
-        categoria: "Clássicos & Pelúcias",
-        faixa_etaria: "2+ anos",
-        preco: 94.90,
-        estoque: 14,
-        descricao: "Ursinho super macio e hipoalergênico com traje espacial brilhante removível.",
-        icone: "🧸"
-    },
-    {
-        id: 7,
-        nome: "Oficina de Madeira Montessoriana",
-        categoria: "Blocos & Construção",
-        faixa_etaria: "3+ anos",
-        preco: 149.90,
-        estoque: 7,
-        descricao: "Bancada completa com martelinho, chaves, parafusos e engrenagens de madeira natural.",
-        icone: "🛠️"
-    },
-    {
-        id: 8,
-        nome: "Jogo da Memória Animais",
+        nome: "Jogo da Memória",
         categoria: "Educativos",
         faixa_etaria: "3+ anos",
         preco: 39.90,
-        estoque: 30,
-        descricao: "36 peças cartonadas resistentes com ilustrações vibrantes da fauna brasileira.",
-        icone: "🦁"
+        estoque: 10,
+        descricao: "Jogo da memória para estimular concentração e associação.",
+        icone: "🧠",
+        imagem: "img/jogo-memoria.jpg"
     },
     {
-        id: 9,
-        nome: "Trenzinho de Engrenagens",
-        categoria: "Blocos & Construção",
-        faixa_etaria: "2+ anos",
-        preco: 109.90,
-        estoque: 11,
-        descricao: "Locomotiva colorida com engrenagens giratórias interligadas que estimulam a coordenação motora.",
-        icone: "🚂"
-    },
-    {
-        id: 10,
-        nome: "Kit Pintura Aquarela Mágica",
-        categoria: "Criatividade & Arte",
+        id: 3,
+        nome: "Quebra-Cabeça 200 Peças",
+        categoria: "Educativos",
         faixa_etaria: "4+ anos",
-        preco: 59.90,
-        estoque: 22,
-        descricao: "Estojo portátil com 24 pastilhas laváveis, pincéis especiais e bloco de papel texturizado.",
-        icone: "🎨"
-    },
-    {
-        id: 11,
-        nome: "Robô Programável Kids",
-        categoria: "Aventura & Espaço",
-        faixa_etaria: "6+ anos",
-        preco: 189.90,
-        estoque: 5,
-        descricao: "Robô interativo que dança, desvia de obstáculos e ensina lógica de programação sem telas.",
-        icone: "🤖"
-    },
-    {
-        id: 12,
-        nome: "Castelo Encantado de Blocos",
-        categoria: "Blocos & Construção",
-        faixa_etaria: "5+ anos",
-        preco: 159.90,
-        estoque: 8,
-        descricao: "Conjunto com 240 blocos pastel e vibrantes, torres, bandeirinhas e personagens mágicos.",
-        icone: "🏰"
+        preco: 49.90,
+        estoque: 10,
+        descricao: "Quebra-cabeça com 200 peças para diversão e raciocínio.",
+        icone: "🧩",
+        imagem: "img/quebra-cabeca.jpg"
     }
 ];
 
@@ -347,7 +260,9 @@ function renderProducts() {
 
                             <!-- Stylized Emoji / Toy Icon -->
                             <div class="text-6xl sm:text-7xl drop-shadow-sm transform transition-transform duration-300 hover:scale-110 select-none my-2">
-                                ${product.icone || "🎁"}
+                                ${product.imagem
+                                    ? `<img src="${product.imagem}" alt="${product.nome}" class="w-32 h-32 object-contain" onerror="this.style.display='none'; this.nextElementSibling.style.display='block'"><span style="display:none">${product.icone || "🎁"}</span>`
+                                    : (product.icone || "🎁")}
                             </div>
                         </div>
 
@@ -430,6 +345,7 @@ function addToCart(productId) {
             nome: product.nome,
             preco: product.preco,
             icone: product.icone,
+            imagem: product.imagem,
             maxStock: product.estoque,
             qty: 1
         });
@@ -543,7 +459,9 @@ function updateCartUI() {
     container.innerHTML = cart.map(item => `
                 <div class="bg-white border-2 border-slate-200 rounded-2xl p-3 flex items-center gap-3">
                     <div class="w-14 h-14 rounded-xl bg-amber-50 border border-amber-200 flex items-center justify-center text-3xl shrink-0">
-                        ${item.icone || "🎁"}
+                        ${item.imagem
+                            ? `<img src="${item.imagem}" alt="${item.nome}" class="w-12 h-12 object-contain" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline'"><span style="display:none">${item.icone || "🎁"}</span>`
+                            : (item.icone || "🎁")}
                     </div>
                     <div class="flex-1 min-w-0">
                         <h5 class="font-display font-bold text-sm text-brand-navy truncate">${item.nome}</h5>
