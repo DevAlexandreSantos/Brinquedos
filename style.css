@@ -54,3 +54,26 @@ body {
 .animate-spin-slow {
   animation: spinSlow 18s linear infinite;
 }
+
+/* Bloqueia o scroll da página enquanto um diálogo está aberto */
+.scroll-lock {
+  overflow: hidden;
+}
+
+/* Foco visível para navegação por teclado */
+:focus-visible {
+  outline: 3px solid #2563eb;
+  outline-offset: 2px;
+}
+input:focus-visible,
+select:focus-visible {
+  outline-offset: 0;
+}
+
+/* Respeita quem prefere menos movimento */
+@media (prefers-reduced-motion: reduce) {
+  .animate-float,
+  .animate-spin-slow {
+    animation: none;
+  }
+}
