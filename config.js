@@ -9,6 +9,11 @@ export const CONFIG = Object.freeze({
   pixDiscountPct: 5, // incide só sobre os produtos (não sobre o frete)
   lowStockLimit: 5,
   storageKey: "fs_cart",
+  // Link CSV da sua planilha do Google (Arquivo > Compartilhar > Publicar na Web > CSV).
+  // Deixe "" para usar o catálogo padrão de products.js.
+  sheetCsvUrl: "https://docs.google.com/spreadsheets/d/e/2PACX-1vRbvI9uTQWeJiPp_QPc39nSMhf35aKyuGz-EEbCcx2b5_TVlmHuYf_WaXxCu6885_AZJ77m5el0Vppm/pub?gid=0&single=true&output=csv",
+  sheetTimeoutMs: 8000,
+  catalogCacheKey: "fs_sheet_csv", // última planilha lida com sucesso (usada se ficar offline)
   // Cupons no front-end NÃO são segredo: qualquer um vê no código.
   // Para cupons de verdade, valide no servidor.
   coupons: Object.freeze({
