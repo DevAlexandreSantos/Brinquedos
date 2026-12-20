@@ -253,7 +253,7 @@ async function loadCatalog() {
     setProducts(cached ?? DEFAULT_PRODUCTS);
     showToast(
       `Planilha: ${describeSheetError(error)} ` +
-      (cached ? "Mostrando o último catálogo salvo." : "Mostrando o catálogo padrão."),
+        (cached ? "Mostrando o último catálogo salvo." : "Mostrando o catálogo padrão."),
       "error",
       9000,
     );
@@ -264,6 +264,8 @@ async function loadCatalog() {
 // Inicialização
 // ---------------------------------------------------------------------
 async function init() {
+  window.__fsReady = true; // a página confere isto para avisar se a loja não iniciou
+  console.info("[Fábrica de Sorrisos] v3 (módulos + planilha) iniciada.");
   // Eventos primeiro: a página responde mesmo enquanto a planilha carrega.
   $("search-input").addEventListener(
     "input",

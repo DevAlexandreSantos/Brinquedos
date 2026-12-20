@@ -1,0 +1,4 @@
+id,nome,categoria,faixa_etaria,preco,estoque,descricao,icone,imagem
+1,Blocos de Montar,Blocos & Construção,3+ anos,"64,00",10,"Blocos de montar para criar, imaginar e aprender brincando.",🧱,img/blocos.jpg
+2,Jogo da Memória,Educativos,3+ anos,"39,90",10,Jogo da memória para estimular concentração e associação.,🧠,img/jogo-memoria.jpg
+3,Quebra-Cabeça 200 Peças,Educativos,4+ anos,"49,90",10,Quebra-cabeça com 200 peças para diversão e raciocínio.,🧩,img/quebra-cabeca.jpg

@@ -48,6 +48,30 @@
     <!-- Canvas Confetti for festive celebration -->
     <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
     <script type="module" src="js/main.js"></script>
+    <script>
+      // Vigia: se a loja não iniciar (arquivo faltando, versões misturadas, abriu sem servidor), avisa na tela.
+      (function () {
+        var detail = "";
+        window.addEventListener("error", function (e) {
+          if (e.target && e.target.tagName === "SCRIPT") {
+            detail = "não carregou " + (e.target.getAttribute("src") || "um script");
+          } else if (e.message) {
+            detail = e.message;
+          }
+        }, true);
+        window.addEventListener("load", function () {
+          setTimeout(function () {
+            if (window.__fsReady) return;
+            var box = document.createElement("div");
+            box.setAttribute("role", "alert");
+            box.style.cssText = "position:fixed;left:16px;right:16px;bottom:16px;z-index:9999;background:#7f1d1d;color:#fff;padding:14px 16px;border-radius:12px;font:14px/1.45 sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.35)";
+            box.textContent = "A loja não conseguiu iniciar." + (detail ? " Detalhe: " + detail + "." : "") +
+              " Confira se o index.html e TODOS os arquivos da pasta js/ são da mesma versão e se a página foi aberta pelo Live Server (não por duplo clique). Aperte F12 > Console para ver o erro.";
+            document.body.appendChild(box);
+          }, 3000);
+        });
+      })();
+    </script>
     <link rel="stylesheet" href="style.css" />
   </head>
   <body class="antialiased selection:bg-brand-yellow selection:text-brand-navy">
